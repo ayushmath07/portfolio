@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushman Math — semantic retrieval and backend engineering</title>
+<meta name="description" content="Ayushman Math builds NLP and semantic-retrieval systems in Python and secured REST backends in Java. Ask this page a question and it ranks passages from the resume by cosine similarity.">
+<meta name="author" content="Ayushman Math">
+<meta property="og:title" content="Ayushman Math — semantic retrieval and backend engineering">
+<meta property="og:description" content="A resume you can query. 27 passages indexed with TF-IDF and cosine similarity, ranked in the browser.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316211C'/%3E%3Crect x='7' y='7' width='4' height='18' fill='%238FA6FF'/%3E%3Crect x='14' y='12' width='4' height='13' fill='%23F1F3F0'/%3E%3Crect x='21' y='17' width='4' height='8' fill='%23F1F3F0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#corpus">Skip to the resume</a>
+
+<header class="bar" id="bar">
+	<a class="bar__name" href="#top">Ayushman Math</a>
+	<form class="bar__form" id="barForm" role="search">
+		<label class="vh" for="q2">Search the resume</label>
+		<input class="bar__input" id="q2" type="search" placeholder="Search the resume" autocomplete="off" spellcheck="false">
+	</form>
+	<p class="bar__count" id="barCount">27 passages</p>
+</header>
+
+<main>
+	<section class="hero" id="top">
+		<div class="hero__id">
+			<h1 class="wordmark">Ayushman Math</h1>
+			<p class="lede">I build systems that read documents and return the passage you actually asked for: semantic retrieval in Python, and secured REST backends in Java.</p>
+			<ul class="facts">
+				<li>Pune, India</li>
+				<li>B.Tech in Computer Science, expected July 2027</li>
+				<li>CGPA 9.33 of 10</li>
+			</ul>
+			<ul class="links">
+				<li><a href="mailto:ayushmath07@gmail.com">ayushmath07@gmail.com</a></li>
+				<li><a href="tel:+917020951733">+91 70209 51733</a></li>
+				<li><a href="https://github.com/ayushmath07">GitHub</a></li>
+				<li><a href="https://linkedin.com/in/ayushman-math">LinkedIn</a></li>
+				<li><a href="https://leetcode.com/u/ayushmath07">LeetCode</a></li>
+			</ul>
+		</div>
+
+		<div class="instrument" id="instrument">
+			<h2 class="instrument__title">Ask this page a question</h2>
+			<p class="instrument__note">Every line below is indexed as a passage. Your question is scored against all of them with TF-IDF and cosine similarity, in this browser tab, with no server and no network calls.</p>
+			<form class="ask" id="askForm" role="search">
+				<label class="vh" for="q">Ask a question about my work</label>
+				<input class="ask__input" id="q" type="search" placeholder="What have you built?" autocomplete="off" spellcheck="false">
+				<button class="ask__go" type="submit">Search passages</button>
+			</form>
+			<div class="chips" id="chips">
+				<span class="chips__lead">Start with</span>
+				<button class="chip" type="button" data-q="faiss vector search">faiss vector search</button>
+				<button class="chip" type="button" data-q="how do you secure an API">how do you secure an API</button>
+				<button class="chip" type="button" data-q="threads and sockets">threads and sockets</button>
+				<button class="chip" type="button" data-q="what did the internship ship">what did the internship ship</button>
+			</div>
+			<div class="ranking">
+				<p class="ranking__state" id="status" aria-live="polite">Building the index</p>
+				<ul class="index" id="indexMap"></ul>
+				<ol class="results" id="results"></ol>
+			</div>
+		</div>
+	</section>
+
+	<div class="sentinel" id="sentinel" aria-hidden="true"></div>
+
+	<div class="layout">
+		<aside class="rail" aria-labelledby="railHead">
+			<h2 class="rail__head" id="railHead">Contents</h2>
+			<ul class="rail__list" id="contents">
+				<li><a href="#experience" data-rail="experience">Experience<span class="rail__meter"><span class="rail__fill"></span></span></a></li>
+				<li><a href="#projects" data-rail="projects">Projects<span class="rail__meter"><span class="rail__fill"></span></span></a></li>
+				<li><a href="#skills" data-rail="skills">Skills<span class="rail__meter"><span class="rail__fill"></span></span></a></li>
+				<li><a href="#education" data-rail="education">Education<span class="rail__meter"><span class="rail__fill"></span></span></a></li>
+				<li><a href="#achievements" data-rail="achievements">Achievements<span class="rail__meter"><span class="rail__fill"></span></span></a></li>
+				<li><a href="#reach" data-rail="reach">Reach me<span class="rail__meter"><span class="rail__fill"></span></span></a></li>
+			</ul>
+			<p class="rail__note" id="railNote">Bars show how strongly each section answers your last question.</p>
+		</aside>
+
+		<div class="sheet" id="corpus">
+			<section class="block" id="experience" data-section="experience" data-section-name="Experience">
+				<h2 class="block__head">Experience</h2>
+
+				<article class="entry">
+					<div class="entry__top">
+						<h3 class="entry__title">Software Engineering Intern, Landmine Soft</h3>
+						<p class="entry__when">January to February 2026</p>
+					</div>
+					<p class="passage stack" id="p-exp-stack" data-passage data-title="Internship stack">Java, Spring Boot, PostgreSQL, JWT, REST APIs and Swagger. <a class="inline-link" href="https://github.com/ayushmath07">Live API docs</a></p>
+					<!-- Replace the Live API docs href above with your Render Swagger URL. -->
+					<ul class="points">
+						<li class="passage" id="p-exp-1" data-passage data-title="College Management Portal backend">Built the College Management Portal backend in Spring Boot over 11+ PostgreSQL entities, shipping 25+ REST endpoints.</li>
+						<li class="passage" id="p-exp-2" data-passage data-title="Authentication and access control">Secured the system with JWT authentication, BCrypt password hashing and role-based access control across three permission tiers.</li>
+						<li class="passage" id="p-exp-3" data-passage data-title="Request validation">Validated requests with DTOs and centralised exception handling, standardising error payloads across every route.</li>
+						<li class="passage" id="p-exp-4" data-passage data-title="Documentation and deployment">Documented every endpoint in Swagger UI and deployed the service to Render for live public testing.</li>
+					</ul>
+				</article>
+			</section>
+
+			<section class="block" id="projects" data-section="projects" data-section-name="Projects">
+				<h2 class="block__head">Projects</h2>
+
+				<article class="entry">
+					<div class="entry__top">
+						<h3 class="entry__title">Semantic Document Retrieval API</h3>
+						<p class="entry__when">April to June 2026</p>
+					</div>
+					<p class="passage stack" id="p-sem-stack" data-passage data-title="Retrieval API stack">Python, FastAPI, FAISS, HuggingFace Transformers and Docker. <a class="inline-link" href="https://github.com/ayushmath07">Code on GitHub</a></p>
+					<!-- Replace the href above with the repo URL, and add a demo link like:
+					     <a class="inline-link" href="https://huggingface.co/spaces/your-name/your-space">Live demo</a> -->
+					<ul class="points">
+						<li class="passage" id="p-sem-1" data-passage data-title="Natural-language PDF search">Built a PDF search API in FastAPI that resolves natural-language queries through semantic vector similarity.</li>
+						<li class="passage" id="p-sem-2" data-passage data-title="Chunking and embeddings">Chunked uploaded text and generated vector representations with pre-trained HuggingFace sentence transformers.</li>
+						<li class="passage" id="p-sem-3" data-passage data-title="FAISS index">Indexed embeddings in FAISS for low-latency similarity search, returning the top ranked passages for each query.</li>
+						<li class="passage" id="p-sem-4" data-passage data-title="Containerised deployment">Containerised the application with Docker and deployed it on HuggingFace Spaces for reproducible cloud hosting.</li>
+					</ul>
+				</article>
+
+				<article class="entry">
+					<div class="entry__top">
+						<h3 class="entry__title">Automated Job Search and Matching System</h3>
+						<p class="entry__when">October to December 2025</p>
+					</div>
+					<p class="passage stack" id="p-job-stack" data-passage data-title="Job matching stack">Python, BeautifulSoup, TF-IDF, scikit-learn and NLP. <a class="inline-link" href="https://github.com/ayushmath07">Code on GitHub</a></p>
+					<ul class="points">
+						<li class="passage" id="p-job-1" data-passage data-title="Scraping pipeline">Developed a web scraping pipeline that collects job postings from public portals including LinkedIn and TimesJobs.</li>
+						<li class="passage" id="p-job-2" data-passage data-title="Corpus cleaning">Cleaned and deduplicated listings to build a normalised candidate corpus before matching.</li>
+						<li class="passage" id="p-job-3" data-passage data-title="Resume to job scoring">Scored and ranked job descriptions against user resumes using TF-IDF vectorisation and cosine similarity.</li>
+					</ul>
+				</article>
+
+				<article class="entry">
+					<div class="entry__top">
+						<h3 class="entry__title">Distributed Task Scheduling System</h3>
+						<p class="entry__when">May to July 2025</p>
+					</div>
+					<p class="passage stack" id="p-sch-stack" data-passage data-title="Scheduler stack">Python, TCP sockets and multi-threading. <a class="inline-link" href="https://github.com/ayushmath07">Code on GitHub</a></p>
+					<ul class="points">
+						<li class="passage" id="p-sch-1" data-passage data-title="Client-server scheduler">Implemented a multi-threaded client-server scheduler over raw TCP sockets to coordinate distributed compute tasks.</li>
+						<li class="passage" id="p-sch-2" data-passage data-title="Worker pools">Dispatched workloads through dynamic thread worker pools with round-robin scheduling for balanced CPU utilisation.</li>
+					</ul>
+				</article>
+			</section>
+
+			<section class="block" id="skills" data-section="skills" data-section-name="Skills">
+				<h2 class="block__head">Skills</h2>
+				<dl class="skills">
+					<div class="skills__row">
+						<dt>Retrieval and machine learning</dt>
+						<dd class="passage" id="p-sk-ai" data-passage data-title="Retrieval and machine learning">Machine learning, natural language processing, vector embeddings, semantic search, text retrieval, FAISS, HuggingFace Transformers, TF-IDF, cosine similarity, document chunking</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Languages</dt>
+						<dd class="passage" id="p-sk-lang" data-passage data-title="Languages">Python, Java, C++, SQL, JavaScript, C</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Backend and databases</dt>
+						<dd class="passage" id="p-sk-be" data-passage data-title="Backend and databases">FastAPI, Spring Boot, REST APIs, JWT authentication, role-based access control, Swagger, PostgreSQL, MySQL</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Tools and deployment</dt>
+						<dd class="passage" id="p-sk-tools" data-passage data-title="Tools and deployment">Git, Docker, Linux, Render, HuggingFace Spaces</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Core foundations</dt>
+						<dd class="passage" id="p-sk-core" data-passage data-title="Core foundations">Data structures and algorithms, object-oriented programming, DBMS, operating systems, computer networks</dd>
+					</div>
+				</dl>
+			</section>
+
+			<section class="block" id="education" data-section="education" data-section-name="Education">
+				<h2 class="block__head">Education</h2>
+				<article class="entry">
+					<div class="entry__top">
+						<h3 class="entry__title">Bharati Vidyapeeth College of Engineering, Pune</h3>
+						<p class="entry__when">Expected July 2027</p>
+					</div>
+					<p class="passage" id="p-edu-1" data-passage data-title="Degree">B.Tech in Computer Science and Engineering, with a CGPA of 9.33 out of 10.0.</p>
+					<p class="passage" id="p-edu-2" data-passage data-title="Coursework">Relevant coursework: machine learning, NLP, data structures and algorithms, DBMS, linear algebra and web development.</p>
+				</article>
+			</section>
+
+			<section class="block" id="achievements" data-section="achievements" data-section-name="Achievements">
+				<h2 class="block__head">Achievements</h2>
+				<ul class="points">
+					<li class="passage" id="p-ach-1" data-passage data-title="NPTEL certifications">NPTEL certifications in Data Structures and Algorithms using Java (73%) and Programming in Java (73%), 2024.</li>
+					<li class="passage" id="p-ach-2" data-passage data-title="Competitive programming">Solved 200+ LeetCode problems across trees, graphs, dynamic programming and two-pointer patterns.</li>
+				</ul>
+			</section>
+
+			<section class="block block--last" id="reach" data-section="reach" data-section-name="Reach me">
+				<h2 class="block__head">Reach me</h2>
+				<p class="passage" id="p-reach-1" data-passage data-title="Contact">I am in Pune, India and open to internships and new-grad roles in retrieval, NLP and backend engineering. Email <a class="inline-link" href="mailto:ayushmath07@gmail.com">ayushmath07@gmail.com</a>, call +91 70209 51733, or read the code on <a class="inline-link" href="https://github.com/ayushmath07">GitHub</a>, <a class="inline-link" href="https://linkedin.com/in/ayushman-math">LinkedIn</a> and <a class="inline-link" href="https://leetcode.com/u/ayushmath07">LeetCode</a>.</p>
+			</section>
+		</div>
+	</div>
+</main>
+
+<footer class="foot">
+	<p class="foot__line">This page is one HTML file, one stylesheet and one script. No frameworks, no build step, no network requests. The search index is rebuilt from the page's own markup every time it loads, so editing the resume updates the index.</p>
+	<p class="foot__meta"><span>Ayushman Math, 2026</span> <a href="mailto:ayushmath07@gmail.com">Email me</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
