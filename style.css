@@ -41,7 +41,7 @@ main { margin-block: auto; padding: clamp(14px, 4.5vh, 70px) 0 clamp(30px, 6vh, 
   align-items: stretch;
   overflow-x: auto;
   gap: clamp(19px, 2.1vw, 38px);
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: none;
   scroll-padding-inline: var(--gutter);
   overscroll-behavior-inline: contain;
   scrollbar-width: none;
@@ -194,4 +194,8 @@ footer button { background: none; border: none; padding: 5px 0; text-decoration:
 @media (max-width: 500px) {
   .mast { flex-wrap: wrap; gap: 8px 14px; }
   .mast nav { margin-left: auto; }
+}
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .page { transform: scale(var(--sheet-scale, 1)); }
 }

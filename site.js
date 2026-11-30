@@ -11,6 +11,13 @@ function updateIndex() {
   const bounds = sheets.map(sheet => sheet.getBoundingClientRect());
   if (desktop.matches) {
     const center = gallery.clientWidth / 2;
+    if (!reducedMotion.matches) {
+      bounds.forEach((rect, i) => {
+        const offset = (rect.left + rect.width / 2 - center) / rect.width;
+        const distance = Math.min(1, Math.abs(offset));
+        sheets[i].style.setProperty('--sheet-scale', (1 - 0.014 * distance).toFixed(5));
+      });
+    }
     currentSheet = bounds.reduce((best, rect, i) => {
       const distance = Math.abs(rect.left + rect.width / 2 - center);
       const previous = Math.abs(bounds[best].left + bounds[best].width / 2 - center);
@@ -43,32 +50,66 @@ gallery.addEventListener('keydown', event => {
   sheets[next].scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
 });
 
-// Translate a vertical desktop wheel gesture into one horizontal page turn.
-let lastTurn = -Infinity;
-let lastWheel = -Infinity;
-let lastDirection = 0;
+// Keep native scrolling as the position source so links, focus and swipes
+// all navigate the same gallery. Ease only vertical wheel input on desktop.
+let wheelFrame = 0;
+let wheelTarget = 0;
+let wheelPosition = 0;
+let frameTime = 0;
+
+function stopWheel() {
+  cancelAnimationFrame(wheelFrame);
+  wheelFrame = 0;
+}
+
+function advanceWheel(time) {
+  const elapsed = Math.min(time - frameTime, 50);
+  frameTime = time;
+  const remaining = wheelTarget - wheelPosition;
+  if (Math.abs(remaining) < 0.6) {
+    gallery.scrollLeft = wheelTarget;
+    wheelFrame = 0;
+    return;
+  }
+  wheelPosition += remaining * (1 - Math.exp(-elapsed / 65));
+  gallery.scrollLeft = wheelPosition;
+  wheelFrame = requestAnimationFrame(advanceWheel);
+}
+
 window.addEventListener('wheel', event => {
   if (!desktop.matches || event.ctrlKey || event.shiftKey || !event.deltaY ||
       Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
-      event.target.closest('select, textarea, input')) return;
-
-  const now = performance.now();
-  const direction = Math.sign(event.deltaY);
-  const continuing = direction === lastDirection && now - lastWheel < 160 && now - lastTurn < 700;
-  lastWheel = now;
-  lastDirection = direction;
-  if (continuing) {
-    event.preventDefault();
+      event.target.closest('select, textarea, input')) {
+    stopWheel();
     return;
   }
-  updateIndex();
-  const next = sheets[currentSheet + direction];
-  if (!next) return;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? gallery.clientWidth : 1;
+  const distance = event.deltaY * unit;
+  const position = gallery.scrollLeft;
+  const maximum = gallery.scrollWidth - gallery.clientWidth;
+  if ((distance < 0 && position <= 0) || (distance > 0 && position >= maximum - 1)) {
+    stopWheel();
+    return;
+  }
+
   event.preventDefault();
-  lastTurn = now;
-  const offset = next.getBoundingClientRect().left + next.clientWidth / 2 - gallery.clientWidth / 2;
-  gallery.scrollBy({ left: offset, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  if (!wheelFrame || distance * (wheelTarget - position) < 0) {
+    wheelTarget = position;
+    wheelPosition = position;
+  }
+  wheelTarget = Math.max(0, Math.min(maximum, wheelTarget + distance));
+  if (reducedMotion.matches) {
+    gallery.scrollLeft = wheelTarget;
+  } else if (!wheelFrame) {
+    frameTime = performance.now();
+    wheelFrame = requestAnimationFrame(advanceWheel);
+  }
 }, { passive: false });
+
+for (const type of ['pointerdown', 'keydown', 'resize', 'hashchange', 'focusin']) {
+  window.addEventListener(type, stopWheel, { capture: true, passive: true });
+}
+reducedMotion.addEventListener('change', stopWheel);
 
 const themeButton = document.querySelector('#theme');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
