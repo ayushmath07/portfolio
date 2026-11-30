@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaeae6">
+  <meta name="description" content="Ayushman Math studies computer science in Pune. A selection of his work in document retrieval, distributed systems and job matching.">
+  <title>Ayushman Math / Software</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to portfolio</a>
+  <header class="mast" id="top">
+    <a href="#intro" class="identity">Ayushman Math</a>
+    <nav aria-label="Contact and résumé"><a href="mailto:ayushmath07@gmail.com">Email</a><a href="./assets/Ayushman-Math-Resume.pdf">Résumé <small>PDF</small></a></nav>
+  </header>
+  <main id="main">
+    <div class="gallery" tabindex="0" aria-label="Portfolio sheets">
+      <section class="sheet" id="intro" aria-labelledby="intro-caption">
+        <div class="caption"><h2 id="intro-caption">Introduction</h2><span>Pune, India</span></div>
+        <div class="page introduction">
+          <div class="intro-text">
+            <h1>I’m Ayushman,<br><span class="indent">studying computer</span><br>science in Pune</h1>
+            <p>I work on <a href="#work">document retrieval</a><br>and <a href="#scheduler">distributed systems</a></p>
+          </div>
+          <a class="trace" href="#scheduler" aria-label="Explore the distributed task scheduler and its round-robin trace">
+            <div class="tape" aria-hidden="true">
+              <div class="tape-title">Round-robin</div>
+              <div class="tape-head"><span>Task</span><span>Worker</span></div>
+              <div class="punches">
+                <div class="punch-row"><span>01</span><i class="cut"></i><i></i><i></i></div>
+                <div class="punch-row"><span>02</span><i></i><i class="cut"></i><i></i></div>
+                <div class="punch-row"><span>03</span><i></i><i></i><i class="cut"></i></div>
+                <div class="punch-row"><span>04</span><i class="cut"></i><i></i><i></i></div>
+                <div class="punch-row"><span>05</span><i></i><i class="cut"></i><i></i></div>
+                <div class="punch-row"><span>06</span><i></i><i></i><i class="cut"></i></div>
+                <div class="punch-row"><span>07</span><i class="cut"></i><i></i><i></i></div>
+                <div class="punch-row"><span>08</span><i></i><i class="cut"></i><i></i></div>
+                <div class="punch-row"><span>09</span><i></i><i></i><i class="cut"></i></div>
+                <div class="punch-row"><span>10</span><i class="cut"></i><i></i><i></i></div>
+                <div class="punch-row"><span>11</span><i></i><i class="cut"></i><i></i></div>
+                <div class="punch-row"><span>12</span><i></i><i></i><i class="cut"></i></div>
+              </div>
+              <div class="tape-foot">TCP / 3 workers</div>
+            </div>
+          </a>
+          <div class="intro-foot">B.Tech candidate <span>/</span> Class of 2027</div>
+        </div>
+      </section>
+      <section class="sheet" id="work" aria-labelledby="retrieval-caption">
+        <div class="caption"><h2 id="retrieval-caption">Semantic Document Retrieval API</h2><span>Apr–Jun 2026</span></div>
+        <div class="page retrieval">
+          <div class="project-heading"><h3>Finding a passage</h3><p>I built a FastAPI service that splits a PDF into passages, embeds them with Hugging Face Transformers, and searches the index with FAISS</p></div>
+          <div class="extract">
+            <div class="source-line"><span>From my résumé</span><span>p. 1</span></div>
+            <label for="sample-query" hidden>Example query</label>
+            <select id="sample-query" aria-label="Example query" hidden>
+              <option value="college">What did I build at Landmine Soft?</option>
+              <option value="jobs">How did I rank job listings?</option>
+              <option value="tasks">How were tasks assigned?</option>
+            </select>
+            <blockquote aria-live="polite" id="passage">Built a college management backend in Spring Boot with <mark>25+ REST endpoints</mark> and 11+ PostgreSQL entities.</blockquote>
+          </div>
+          <div class="panel-foot"><span>Python / FastAPI / FAISS / Docker</span><div><a href="https://huggingface.co/spaces/Kind07/semantic-retrieval-api">Live demo</a><a href="https://github.com/ayushmath07/Semantic-Document-Retrieval-API">Source</a></div></div>
+        </div>
+      </section>
+      <section class="sheet" id="scheduler" aria-labelledby="scheduler-caption">
+        <div class="caption"><h2 id="scheduler-caption">Distributed Task Scheduler</h2><span>May–Jul 2025</span></div>
+        <div class="page scheduler">
+          <div class="project-heading"><h3>Whose turn is next?</h3><p>My TCP server hands arithmetic tasks to connected workers in turn. It uses threads so multiple tasks can run concurrently</p></div>
+          <figure class="dispatch">
+            <figcaption>Round-robin with three workers</figcaption>
+            <table><thead><tr><th scope="col">Task</th><th scope="col">Worker 1</th><th scope="col">Worker 2</th><th scope="col">Worker 3</th></tr></thead>
+              <tbody id="assignments"><tr><th scope="row">01</th><td><span class="punch" aria-label="assigned">●</span></td><td></td><td></td></tr>
+              <tr><th scope="row">02</th><td></td><td><span class="punch" aria-label="assigned">●</span></td><td></td></tr>
+              <tr><th scope="row">03</th><td></td><td></td><td><span class="punch" aria-label="assigned">●</span></td></tr></tbody>
+            </table>
+            <button id="send" type="button" hidden>Assign next task</button><span id="dispatch-status" role="status" class="sr"></span>
+          </figure>
+          <div class="panel-foot"><span>Python / TCP sockets / Threads</span><a href="https://github.com/ayushmath07/Work-distributor">Source</a></div>
+        </div>
+      </section>
+      <section class="sheet" id="matching" aria-labelledby="matching-caption">
+        <div class="caption"><h2 id="matching-caption">Job Search and Matching System</h2><span>Oct–Dec 2025</span></div>
+        <div class="page matching">
+          <div class="project-heading"><h3>Sorting the listings</h3><p>I collected job listings from LinkedIn and TimesJobs with BeautifulSoup, then ranked them against résumé text</p></div>
+          <dl class="method"><div><dt>Collect</dt><dd>Read listings from both sources</dd></div><div><dt>Deduplicate</dt><dd>Keep one copy of each listing</dd></div><div><dt>Compare</dt><dd>Represent the résumé and listings as TF-IDF vectors</dd></div><div><dt>Rank</dt><dd>Sort by cosine similarity</dd></div></dl>
+          <div class="panel-foot"><span>Python / BeautifulSoup / TF-IDF</span><a href="https://github.com/ayushmath07/searching-jobs">Source</a></div>
+        </div>
+      </section>
+      <section class="sheet" id="about" aria-labelledby="about-caption">
+        <div class="caption"><h2 id="about-caption">Background</h2><span>Ayushman Math</span></div>
+        <div class="page background">
+          <div class="record"><div><span class="date">Jan–Feb 2026</span><h3>Landmine Soft</h3><p>Software engineering intern</p></div>
+          <div><p>I built a Spring Boot backend for college management, secured three user roles with JWT and BCrypt, and deployed it on Render</p><a href="https://college-management-vrh4.onrender.com/swagger-ui/index.html">Browse the API documentation</a></div></div>
+          <div class="record"><div><span class="date">Expected Jul 2027</span><h3>Bharati Vidyapeeth</h3><p>College of Engineering, Pune</p></div><div><p>B.Tech in Computer Science &amp; Engineering<br>CGPA 9.33/10</p></div></div>
+          <div class="record"><div><span class="date">Practice</span></div><div><a href="https://leetcode.com/u/ayushmath07/">200+ problems on LeetCode</a>
+            <details><summary>Skills and coursework</summary><p>Java, Python, SQL, C++<br>Spring Boot, FastAPI, PostgreSQL, MySQL<br>Git, Docker, Linux, Swagger</p><p>NPTEL, 2024<br><i>Programming in Java</i> and <i>Data Structures and Algorithms Using Java</i></p></details>
+          </div></div>
+          <div class="panel-foot"><span>Experience &amp; education</span><a href="./assets/Ayushman-Math-Resume.pdf" download>Download full résumé</a></div>
+        </div>
+      </section>
+    </div>
+    <nav class="index" aria-label="Portfolio index"><a href="#intro" aria-current="location">Introduction</a><a href="#work">Retrieval</a><a href="#scheduler">Scheduler</a><a href="#matching">Job matching</a><a href="#about">Background</a></nav>
+  </main>
+  <footer id="contact"><div><a href="mailto:ayushmath07@gmail.com">ayushmath07@gmail.com</a><button type="button" id="copy" hidden>Copy</button><span id="copied" class="sr" role="status"></span></div><nav aria-label="Profiles"><a href="https://github.com/ayushmath07">GitHub</a><a href="https://linkedin.com/in/ayushman-math">LinkedIn</a></nav></footer>
+</body>
+</html>
