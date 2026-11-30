@@ -43,6 +43,51 @@ gallery.addEventListener('keydown', event => {
   sheets[next].scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
 });
 
+// Translate a vertical desktop wheel gesture into one horizontal page turn.
+let lastTurn = -Infinity;
+let lastWheel = -Infinity;
+let lastDirection = 0;
+window.addEventListener('wheel', event => {
+  if (!desktop.matches || event.ctrlKey || event.shiftKey || !event.deltaY ||
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+      event.target.closest('select, textarea, input')) return;
+
+  const now = performance.now();
+  const direction = Math.sign(event.deltaY);
+  const continuing = direction === lastDirection && now - lastWheel < 160 && now - lastTurn < 700;
+  lastWheel = now;
+  lastDirection = direction;
+  if (continuing) {
+    event.preventDefault();
+    return;
+  }
+  updateIndex();
+  const next = sheets[currentSheet + direction];
+  if (!next) return;
+  event.preventDefault();
+  lastTurn = now;
+  const offset = next.getBoundingClientRect().left + next.clientWidth / 2 - gallery.clientWidth / 2;
+  gallery.scrollBy({ left: offset, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}, { passive: false });
+
+const themeButton = document.querySelector('#theme');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#161715' : '#eaeae6';
+}
+applyTheme(document.documentElement.dataset.theme);
+themeButton.hidden = false;
+themeButton.addEventListener('click', () => {
+  savedTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(savedTheme);
+  try { localStorage.setItem('portfolio-theme', savedTheme); } catch {}
+});
+systemTheme.addEventListener('change', event => {
+  if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
+});
+
 const question = document.querySelector('#sample-query');
 const passage = document.querySelector('#passage');
 const samples = {
@@ -57,33 +102,6 @@ question.addEventListener('change', () => {
   const mark = document.createElement('mark');
   mark.textContent = match;
   passage.replaceChildren(before, mark, after);
-});
-
-const assignButton = document.querySelector('#send');
-const assignments = document.querySelector('#assignments');
-const dispatchStatus = document.querySelector('#dispatch-status');
-let task = assignments.rows.length;
-assignButton.hidden = false;
-assignButton.addEventListener('click', () => {
-  const worker = task % 3;
-  task += 1;
-  const row = assignments.insertRow();
-  const label = document.createElement('th');
-  label.scope = 'row';
-  label.textContent = String(task).padStart(2, '0');
-  row.append(label);
-  for (let column = 0; column < 3; column += 1) {
-    const cell = row.insertCell();
-    if (column === worker) {
-      const dot = document.createElement('span');
-      dot.textContent = '●';
-      dot.setAttribute('role', 'img');
-      dot.setAttribute('aria-label', 'assigned');
-      cell.append(dot);
-    }
-  }
-  assignments.deleteRow(0);
-  dispatchStatus.textContent = 'Task ' + task + ' assigned to worker ' + (worker + 1);
 });
 
 const copy = document.querySelector('#copy');

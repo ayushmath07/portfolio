@@ -7,6 +7,12 @@
   <meta name="description" content="Ayushman Math studies computer science in Pune. A selection of his work in document retrieval, distributed systems and job matching.">
   <title>Ayushman Math / Software</title>
   <link rel="icon" href="data:,">
+  <script>
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('portfolio-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(savedTheme)
+      ? savedTheme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <link rel="stylesheet" href="./style.css">
   <script src="./site.js" defer></script>
 </head>
@@ -14,7 +20,7 @@
   <a class="skip" href="#main">Skip to portfolio</a>
   <header class="mast" id="top">
     <a href="#intro" class="identity">Ayushman Math</a>
-    <nav aria-label="Contact and résumé"><a href="mailto:ayushmath07@gmail.com">Email</a><a href="./assets/Ayushman-Math-Resume.pdf">Résumé <small>PDF</small></a></nav>
+    <nav aria-label="Display and contact"><button type="button" id="theme" hidden>Dark mode</button><a href="mailto:ayushmath07@gmail.com">Email</a><a href="./assets/Ayushman-Math-Resume.pdf">Résumé <small>PDF</small></a></nav>
   </header>
   <main id="main">
     <div class="gallery" tabindex="0" aria-label="Portfolio sheets">
@@ -69,15 +75,12 @@
       <section class="sheet" id="scheduler" aria-labelledby="scheduler-caption">
         <div class="caption"><h2 id="scheduler-caption">Distributed Task Scheduler</h2><span>May–Jul 2025</span></div>
         <div class="page scheduler">
-          <div class="project-heading"><h3>Whose turn is next?</h3><p>My TCP server hands arithmetic tasks to connected workers in turn. It uses threads so multiple tasks can run concurrently</p></div>
-          <figure class="dispatch">
-            <figcaption>Round-robin with three workers</figcaption>
-            <table><thead><tr><th scope="col">Task</th><th scope="col">Worker 1</th><th scope="col">Worker 2</th><th scope="col">Worker 3</th></tr></thead>
-              <tbody id="assignments"><tr><th scope="row">01</th><td><span class="punch" aria-label="assigned">●</span></td><td></td><td></td></tr>
-              <tr><th scope="row">02</th><td></td><td><span class="punch" aria-label="assigned">●</span></td><td></td></tr>
-              <tr><th scope="row">03</th><td></td><td></td><td><span class="punch" aria-label="assigned">●</span></td></tr></tbody>
-            </table>
-            <button id="send" type="button" hidden>Assign next task</button><span id="dispatch-status" role="status" class="sr"></span>
+          <div class="project-heading"><h3>Working in parallel</h3><p>I built a TCP server that sends arithmetic tasks to connected workers. Threads let one task start while another is still running</p></div>
+          <figure class="timeline">
+            <figcaption>Two tasks overlapping in time</figcaption>
+            <div class="track"><span>Task A</span><i></i></div>
+            <div class="track"><span>Task B</span><i></i></div>
+            <div class="time-axis"><span>Earlier</span><span>Later</span></div>
           </figure>
           <div class="panel-foot"><span>Python / TCP sockets / Threads</span><a href="https://github.com/ayushmath07/Work-distributor">Source</a></div>
         </div>
